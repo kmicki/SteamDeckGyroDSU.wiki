@@ -10,7 +10,7 @@ To build the server and install it as a service for the first time switch to des
     git clone https://github.com/kmicki/SteamDeckGyroDSU.git
     cd SteamDeckGyroDSU
     
-    ./install.sh
+    ./buildinstall.sh
     
 If you haven't used **sudo** before, first run `passwd` to set a password.
     
@@ -39,7 +39,7 @@ Run following commands to update the server:
     git checkout master
     git pull
 
-    ./update.sh
+    ./buildupdate.sh
 
 After that, the new version of the server should be running.
 
