@@ -13,3 +13,9 @@ Package contains update script that downloads the most recent release from GitHu
     ./update.sh
     
 System restart is necessary in case of first install. Script will inform about that.
+
+### Uninstall
+
+The SteamDeckGyroDSUSetup.zip contains also uninstall script.
+
+    ./uninstall.sh
