@@ -77,7 +77,7 @@ As you see above, this requires disabling read only filesystem. It is necessary 
 Build using following commands in a project's directory:
 
     mkdir -p bin
-    g++ $(find inc -type d -printf '-I %p\n') -g $(find src -type f -iregex '.*\.cpp' -printf '%p\n') -pthread -lncurses -o bin/sdgyrodsu
+    g++ -std=c++2a $(find inc -type d -printf '-I %p\n') -g $(find src -type f -iregex '.*\.cpp' -printf '%p\n') -pthread -lncurses -o bin/sdgyrodsu
   
 ### Usage
 
