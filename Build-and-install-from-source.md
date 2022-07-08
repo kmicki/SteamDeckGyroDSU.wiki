@@ -77,11 +77,18 @@ As you see above, this requires disabling read only filesystem. It is necessary 
 Build using following commands in a project's directory:
 
     mkdir -p bin
-    g++ -std=c++2a $(find inc -type d -printf '-I %p\n') -g $(find src -type f -iregex '.*\.cpp' -printf '%p\n') -pthread -lncurses -o bin/sdgyrodsu
+    mkdir -p bin/release
+    g++ -std=c++2a $(find inc -type d -printf '-I %p\n') -O3 -g $(find src -type f -iregex '.*\.cpp' -printf '%p\n') -pthread -lncurses -o bin/release/sdgyrodsu
+
+### Alternative Build - Makefile
   
+Alternative way to build using make (only builds modified source) - run in main repository directory:
+
+    make
+
 ### Usage
 
-If the server was installed using `install.sh` script, it should be running as a service after system restart. Otherwise, see below.
+If the server was installed using `buildinstall.sh` script, it should be running as a service after system restart. Otherwise, see below.
 When program is running, the DSU (cemuhook protocol) server providing motion data is available at Deck's IP address and UDP port 26760.
 
 #### Grant permissions
