@@ -2,15 +2,15 @@
 
 ### Quick build from source and install instructions
 
-If SteamDeckGyroDSU is already installed and you want to update to the newest version, look into **Update** section below.
-
-To build the server and install it as a service for the first time switch to desktop mode, open terminal and enter following commands in order:
+To build the server and install it as a service/update it, switch to desktop mode, open terminal and enter following commands in order:
 
     cd
     git clone https://github.com/kmicki/SteamDeckGyroDSU.git
     cd SteamDeckGyroDSU
+    git checkout master
+    git pull
     
-    ./buildinstall.sh
+    make install
     
 If you haven't used **sudo** before, first run `passwd` to set a password.
     
@@ -25,29 +25,28 @@ To enable it again:
 
     systemctl --user enable --now sdgyrodsu.service
 
-### Update to the current version
+## Makefile
 
-If the repository was deleted from your device in the meantime, clone it again with commands below. Otherwise, skip those commands.
+*Makefile* for **SteamDeckGyroDSU** contains several targets. The most useful are:
 
-    cd
-    git clone https://github.com/kmicki/SteamDeckGyroDSU.git
+- `make` or `make release`: Build the server. The binary executable will be located at: `bin/release/sdgyrodsu`
+- `make debug`: Build the server for debugging (the difference is no `-O3` flag passed to `g++`). The binary: `bin/debug/sdgyrodsu`
+  - both build commands invoke `prepare` target before building to make sure dependency header files are present (see *Dependencies* below). If any headers are missing, password will be requested (**sudo**) to reinstall dependency packages.
 
-Run following commands to update the server:
+- `make createpkg`: Create a binary package (pkgbin/SteamDeckGyroDSU.zip)
 
-    cd
-    cd SteamDeckGyroDSU
-    git checkout master
-    git pull
+- `make install`: Prepare, build and install as a service
 
-    ./buildupdate.sh
+- `make clean`: Clean binaries and objects (bin/ and obj/ directories)
+- `make cleanall`: Clean all artifacts including binaries, objects and binary package
 
-After that, the new version of the server should be running.
+
 
 ## Build from source - detailed
 
 The program is for Steam Deck specifically so instructions are for building on Steam Deck.
 
-Steps below (reinstall dependencies+build+grant permissions+install as a service) are included in install.sh script. Follow the steps if you don't want to use the script.
+Steps below (reinstall dependencies+build+grant permissions+install as a service) are included in *Makefile*. Follow the steps if you don't want to use `make`.
 
 ### Dependencies
 
@@ -76,19 +75,12 @@ As you see above, this requires disabling read only filesystem. It is necessary 
 
 Build using following commands in a project's directory:
 
-    mkdir -p bin
     mkdir -p bin/release
     g++ -std=c++2a $(find inc -type d -printf '-I %p\n') -O3 -g $(find src -type f -iregex '.*\.cpp' -printf '%p\n') -pthread -lncurses -o bin/release/sdgyrodsu
 
-### Alternative Build - Makefile
-  
-Alternative way to build using make (only builds modified source) - run in main repository directory:
-
-    make
-
 ### Usage
 
-If the server was installed using `buildinstall.sh` script, it should be running as a service after system restart. Otherwise, see below.
+If the server was installed using `make install`, it should be running as a service after system restart. Otherwise, see below.
 When program is running, the DSU (cemuhook protocol) server providing motion data is available at Deck's IP address and UDP port 26760.
 
 #### Grant permissions
@@ -116,6 +108,6 @@ Then run those commands from repository directory:
 
 #### Run without service
 
-You can use the server without installing a user service. Granting permissions is still necessary. Without granting permissions it will work only when run as root.
+You can use the server without installing a user service. Granting permissions is still necessary. Without granting permissions it will work only when run as **root**.
 
     ./bin/sdgyrodsu
