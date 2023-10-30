@@ -57,6 +57,7 @@ Those packages are:
 - **glibc**
 - **linux-api-headers**
 - **ncurses**
+- **systemd-libs**
 
 To do that:
 
@@ -67,6 +68,7 @@ To do that:
     sudo pacman -S --noconfirm glibc
     sudo pacman -S --noconfirm linux-api-headers
     sudo pacman -S --noconfirm ncurses
+    sudo pacman -S --noconfirm systemd-libs
     sudo steamos-readonly enable
     
 As you see above, this requires disabling read only filesystem. It is necessary only to reinstall those packages. Building/installing/running a server is possible with read-only filesystem enabled.
