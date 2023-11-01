@@ -5,3 +5,5 @@ Contents:
 [[Build and install from source]]
 
 [[Alternative installation instructions]]
+
+[[Client Configuration]]
