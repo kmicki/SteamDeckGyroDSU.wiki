@@ -22,6 +22,14 @@ As of this day, above process is not needed for SteamOS 3.5 (current Beta versio
 
 ### Quick build from source and install instructions
 
+If you haven't used **sudo** before, first run `passwd` to set a password.
+
+If you haven't used **make** before, first run these commands.
+
+    sudo steamos-readonly disable
+    pacman -S --noconfirm make
+    sudo steamos-readonly enable
+
 To build the server and install it as a service/update it, switch to desktop mode, open terminal and enter following commands in order:
 
     cd
@@ -31,8 +39,6 @@ To build the server and install it as a service/update it, switch to desktop mod
     git pull
     
     make install
-    
-If you haven't used **sudo** before, first run `passwd` to set a password.
     
 After that, restart the system and the DSU server should be active.
 
