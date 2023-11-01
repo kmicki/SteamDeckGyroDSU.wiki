@@ -1,3 +1,23 @@
+## Disclaimer - Steam OS Version
+
+The build process doesn't work properly on stable SteamOS (3.4) anymore.
+The reinstallation of dependencies with missing files does not work because of expired GPG signatures in SteamOS 3.4 repositories.
+
+To make build process possible on SteamOS 3.4 it is necessary to disable signature check for `pacman`.
+To do that, edit the file `/etc/pacman.conf`. Find the first line starting with `SigLevel   =` and change it to:
+
+    SigLevel = Never
+
+Then it will be possible to reinstall required dependencies with `make prepare`.
+
+Beware: Changing `pacman.conf` file makes its content persistent over OS updates.
+
+When dependencies are properly reinstalled, it is advised to restore the `/etc/pacman.conf` file. Simply editing it is not the best way, because it will leave `pacman.conf` contents persistent over OS updates. To properly restore the file, delete it from /etc overlay's upper directory:
+
+    rm /var/lib/overlays/etc/upper/pacman.conf
+
+As of this day, above process is not needed for SteamOS 3.5 (current Beta version of SteamOS).
+
 ## Build from source - quick instructions
 
 ### Quick build from source and install instructions
