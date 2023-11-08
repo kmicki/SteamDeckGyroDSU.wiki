@@ -84,6 +84,7 @@ Those packages are:
 - **linux-api-headers**
 - **ncurses**
 - **systemd-libs**
+- **hidapi**
 
 To do that:
 
@@ -95,6 +96,7 @@ To do that:
     sudo pacman -S --noconfirm linux-api-headers
     sudo pacman -S --noconfirm ncurses
     sudo pacman -S --noconfirm systemd-libs
+    sudo pacman -S --noconfirm hidapi
     sudo steamos-readonly enable
     
 As you see above, this requires disabling read only filesystem. It is necessary only to reinstall those packages. Building/installing/running a server is possible with read-only filesystem enabled.
@@ -104,22 +106,28 @@ As you see above, this requires disabling read only filesystem. It is necessary 
 Build using following commands in a project's directory:
 
     mkdir -p bin/release
-    g++ -std=c++2a $(find inc -type d -printf '-I %p\n') -O3 -g $(find src -type f -iregex '.*\.cpp' -printf '%p\n') -pthread -lncurses -lsystemd -o bin/release/sdgyrodsu
+    g++ -std=c++2a $(find inc -type d -printf '-I %p\n') -O3 -g $(find src -type f -iregex '.*\.cpp' -printf '%p\n') -pthread -lncurses -lsystemd -lhidapi-hidraw -o bin/release/sdgyrodsu
 
 ### Usage
 
 If the server was installed using `make install`, it should be running as a service after system restart. Otherwise, see below.
 When program is running, the DSU (cemuhook protocol) server providing motion data is available at Deck's IP address and UDP port 26760.
 
-#### Grant permissions
+#### Grant permissions (deprecated)
+
+**Granting following permissions is not needed for versions 2.0 and above**
+
+Skip this section unless you changed the data source to *hiddev* file in `main.cpp` by setting `cUseHiddevFile = true`.
 
 Use following commands to create a new user group and add current user to the group and then grant that group permission to read from hiddev file of Steam Deck controls (run those in a repository's main directory):
 
     sudo groupadd usbaccess
     sudo gpasswd -a $USER usbaccess
     sudo cp pkg/51-deck-controls.rules /etc/udev/rules.d/
-    
+
 Then restart the system.
+    
+**Remark**: Above command will fail when checked out source is from version 2.0 or above, because the *.rules* file is missing. The file can be obtained from source of version 1.17 (tag **v1.17**).
     
 #### Install user service
 
@@ -136,6 +144,6 @@ Then run those commands from repository directory:
 
 #### Run without service
 
-You can use the server without installing a user service. Granting permissions is still necessary. Without granting permissions it will work only when run as **root**.
+You can use the server without installing a user service. 
 
     ./bin/sdgyrodsu
