@@ -127,7 +127,7 @@ Use following commands to create a new user group and add current user to the gr
 
 Then restart the system.
     
-**Remark**: Above command will fail when checked out source is from version 2.0 or above, because the *.rules* file is missing. The file can be obtained from source of version 1.17 (tag **v1.17**).
+**Remark**: Above command will fail when checked out source is from version 2.0 or above, because the *.rules* file is missing. The file can be obtained from source of [version 1.16](https://github.com/kmicki/SteamDeckGyroDSU/tree/v1.16).
     
 #### Install user service
 
