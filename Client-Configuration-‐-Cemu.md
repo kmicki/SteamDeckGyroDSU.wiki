@@ -17,7 +17,7 @@ Cemu version: 2.0
 ![image](https://github.com/kmicki/SteamDeckGyroDSU/assets/1463619/730b8b67-3bc9-4ca0-aa65-883b07f11cf1)
 
 6. Select *API*: **DSUController**. 
-7. Input IP of Steam Deck (if Cemu is running on Steam Deck, input 127.0.0.1).
+7. Type IP of Steam Deck (if Cemu is running on Steam Deck, type 127.0.0.1).
 8. Open the *Controller* list and wait until Cemu detects the controller (**Controller 1** will show up after a while).
 9. Choose **Controller 1** and click *Add*.
 
